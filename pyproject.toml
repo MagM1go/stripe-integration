@@ -61,7 +61,7 @@ root_package = "oplata"
     name = "Dependency Inversion"
     type = "layers"
     layers = [
-        "oplata.entities",
-        "oplata.infrastructure",
         "oplata.application",
+        "oplata.infrastructure",
+        "oplata.entities",
     ]
