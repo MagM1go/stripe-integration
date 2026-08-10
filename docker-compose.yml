@@ -1,0 +1,28 @@
+services:
+  database:
+    image: postgres:17-alpine
+    container_name: oplata-postgres
+    # DATABASE_USER; DATABASE_PASSWORD, DATABASE_DB
+    env_file: 
+      - .env
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U oplata_user -d payment_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+    volumes:
+      - database_data:/var/lib/postgresql/data
+  app:
+    container_name: oplata-app
+    build: .
+    env_file: 
+      - .env
+    ports:
+      - "8080:8080"
+    depends_on:
+      - database
+
+volumes:
+  database_data:

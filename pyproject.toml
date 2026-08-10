@@ -1,0 +1,56 @@
+[project]
+name = "oplata"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "django>=6.1",
+    "gunicorn>=26.0.0",
+    "stripe>=15.4.0",
+]
+
+[dependency-groups]
+dev = [
+    "django-stubs>=6.0.9",
+    "import-linter>=2.13",
+    "mypy>=2.3.0",
+    "ruff>=0.16.2",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/oplata"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"src/oplata/py.typed" = "oplata/py.typed"
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src/oplata",
+    "README.md",
+    "pyproject.toml",
+]
+
+[tool.ruff]
+target-version = "py313"
+line-length = 160  # мне так удобнее
+exclude = ["**/alembic"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
+ignore = ["E501", "I001", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"src/oplata/__init__.py" = ["F401"]
+
+[tool.mypy]
+python_version = "3.13"
+packages = ["oplata"]
+mypy_path = "src"
+strict = true
+explicit_package_bases = true
+show_error_codes = true
+warn_unused_configs = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
