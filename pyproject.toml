@@ -34,7 +34,6 @@ include = [
 [tool.ruff]
 target-version = "py313"
 line-length = 160  # мне так удобнее
-exclude = ["**/alembic"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "ASYNC", "RUF"]
@@ -54,3 +53,15 @@ warn_unused_configs = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+
+[tool.importlinter]
+root_package = "oplata"
+
+    [[tool.importlinter.contracts]]
+    name = "Dependency Inversion"
+    type = "layers"
+    layers = [
+        "oplata.entities",
+        "oplata.infrastructure",
+        "oplata.application",
+    ]
